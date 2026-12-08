@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Create complete ZIP
-        run: zip -r SABBAGHI-PWA.zip . -x ".git/*" ".github/*"
+        run: rm -f SABBAGHI-PWA.zip && zip -r SABBAGHI-PWA.zip . -x ".git/*" ".github/*" "SABBAGHI-PWA.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: SABBAGHI-PWA
