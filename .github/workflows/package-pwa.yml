@@ -1,0 +1,20 @@
+name: Package SABBAGHI PWA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create complete ZIP
+        run: zip -r SABBAGHI-PWA.zip . -x ".git/*" ".github/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SABBAGHI-PWA
+          path: SABBAGHI-PWA.zip
+          retention-days: 7
